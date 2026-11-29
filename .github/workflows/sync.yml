@@ -19,7 +19,7 @@ jobs:
 
     steps:
       - name: Checkout target repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           fetch-depth: 0
@@ -27,8 +27,8 @@ jobs:
       - name: Sync branches from upstream
         env:
           UPSTREAM_URL: "https://github.com/LineageOS/android_hardware_samsung_slsi_nfc"
-          TARGET_BRANCHES: "lineage-24.0 lineage-23.0 lineage-23.1 lineage-23.2"
-          UPSTREAM_BRANCHES: "lineage-24.0 lineage-23.0 lineage-23.1 lineage-23.2"
+          TARGET_BRANCHES: "lineage-24.0"
+          UPSTREAM_BRANCHES: "lineage-24.0"
         run: |
           set -euo pipefail
           read -r -a targets <<< "$TARGET_BRANCHES"
